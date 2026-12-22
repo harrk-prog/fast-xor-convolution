@@ -1,0 +1,5 @@
+N =  4: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True
+N =  8: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True
+N = 16: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True
+N = 32: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True
+speedup at N = 65536: 1811x

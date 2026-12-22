@@ -1,0 +1,3 @@
+sample from statement: got 2, expected 2
+random tests (n <= 4, m <= 5) against brute force: 300 / 300
+largest input n = 20, m = 100000: answer 821974, median 145.1 ms (process start + I/O included, limit 6000 ms)
