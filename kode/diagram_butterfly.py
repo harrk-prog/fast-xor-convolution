@@ -1,4 +1,4 @@
-"""Diagram butterfly FWHT untuk N = 4, a = (1, 2, 0, 1). Keluaran: gambar/butterfly.png"""
+"""Butterfly diagram of the fast transform for N = 4, a = (1, 2, 0, 1). Output: ../gambar/butterfly.png"""
 from pathlib import Path
 
 import matplotlib
@@ -31,7 +31,7 @@ for t in range(len(stages) - 1):
     h = 1 << t
     for i in range(N):
         for j in (i, i ^ h):
-            minus = bool(i & h) and j == i  # x - y: masukan bawah y bertanda minus
+            minus = bool(i & h) and j == i  # x - y: the lower input y enters with a minus sign
             p, q = np.array([t * GAP, -j]), np.array([(t + 1) * GAP, -i])
             u = (q - p) / np.linalg.norm(q - p)
             ax.annotate("", xy=q - u * R, xytext=p + u * R,
@@ -55,5 +55,5 @@ ax.set_ylim(-3.9, 0.9)
 ax.set_aspect("equal")
 ax.axis("off")
 out = Path(__file__).resolve().parent.parent / "gambar" / "butterfly.png"
-fig.savefig(out, dpi=300, bbox_inches="tight", pad_inches=0.02)
+fig.savefig(out, dpi=600, bbox_inches="tight", pad_inches=0.02)
 print(stages)

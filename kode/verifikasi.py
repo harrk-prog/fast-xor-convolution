@@ -132,7 +132,7 @@ def plot_times():
     naive = np.array([float(r["naive_ms"]) for r in rows])
     has = naive > 0
 
-    fig, ax = plt.subplots(figsize=(3.4, 2.4), dpi=300)
+    fig, ax = plt.subplots(figsize=(3.4, 2.4), dpi=600)
     ax.plot(N[has], naive[has], color=ORANGE, lw=1.5, marker="s", ms=4, ls="--", label="Naive, $O(N^2)$")
     ax.plot(N, fast, color=BLUE, lw=1.5, marker="o", ms=4, label="Fast WHT, $O(N\\,\\log N)$")
     ax.set_xscale("log", base=2)
@@ -158,7 +158,7 @@ def plot_order():
     stages = np.array([float(r["stages_ns_per_op"]) for r in rows])
     recursive = np.array([float(r["recursive_ns_per_op"]) for r in rows])
 
-    fig, ax = plt.subplots(figsize=(3.4, 2.3), dpi=300)
+    fig, ax = plt.subplots(figsize=(3.4, 2.3), dpi=600)
     ax.set_xscale("log", base=2)
     ax.set_ylim(0, 1.0)
     for size_mb, name in ((1.25, "L2"), (12, "L3")):  # vector length at which 8N bytes fill the cache
