@@ -1,4 +1,4 @@
-"""Experiment IV-C: check cf662c against full brute force and time it on the largest input.
+"""Experiment IV-D: check cf662c against full brute force (timing is in bench_662c.py).
 
 Brute force tries every subset of row flips and column flips (2^(n+m) cases), so it only
 depends on the problem statement, not on the reduction used in cf662c.cpp.
@@ -6,7 +6,6 @@ Output: hasil/uji_662c.txt
 """
 import random
 import subprocess
-import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -47,18 +46,6 @@ def main():
         rows = ["".join(random.choice("01") for _ in range(m)) for _ in range(n)]
         lulus += solve(to_input(rows)) == brute(rows)
     out.append(f"random tests (n <= 4, m <= 5) against brute force: {lulus} / {total}")
-
-    n, m = 20, 100_000
-    rows = ["".join(random.choice("01") for _ in range(m)) for _ in range(n)]
-    text = to_input(rows)
-    times = []
-    for _ in range(5):
-        s = time.perf_counter()
-        ans = solve(text)
-        times.append(time.perf_counter() - s)
-    times.sort()
-    out.append(f"largest input n = 20, m = 100000: answer {ans}, median {times[2] * 1000:.1f} ms "
-               f"(process start + I/O included, limit 6000 ms)")
 
     (HERE / "hasil" / "uji_662c.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
     print("\n".join(out))

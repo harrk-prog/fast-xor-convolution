@@ -1,5 +1,9 @@
-N =  4: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True
-N =  8: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True
-N = 16: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True
-N = 32: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True
-speedup at N = 65536: 1811x
+N =  4: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True, H_2m = (H_2 x I_m)(I_2 x H_m) True
+N =  8: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True, H_2m = (H_2 x I_m)(I_2 x H_m) True
+N = 16: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True, H_2m = (H_2 x I_m)(I_2 x H_m) True
+N = 32: HH = NI True, (1/N)HBH diagonal True, diag = Hb True, M_n...M_1 = H True, two nonzeros per row True, H_2m = (H_2 x I_m)(I_2 x H_m) True
+det B = product of H b: 200 / 200 (singular in 89)
+rank B = number of nonzero entries of H b: 200 / 200
+B^k a = (1/N) H ((H b)^k .* (H a)), k = 1..5: 200 / 200
+example b = (3, 0, 1, 2): H b = [6, 2, 0, 4], B h_2 = [0, 0, 0, 0] for h_2 = [1, 1, -1, -1], B a = [5, 7, 5, 7], B(a + h_2) = [5, 7, 5, 7], B^2 a = [34, 38, 34, 38]
+speedup at N = 65536: 1806x
